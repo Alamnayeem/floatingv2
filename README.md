@@ -32,6 +32,14 @@ so it installs directly; replace it with your own keystore before publishing to 
 by a real local build of this exact source. You can install it right away and skip GitHub
 for the first try. See `docs/VERIFICATION.md` for what was and was not tested.
 
+## Tests
+
+```bash
+gradle :app:testDebugUnitTest        # 28 JVM unit tests: pack validation, movement, timing
+```
+
+Results are summarised in `docs/VERIFICATION.md`.
+
 ## Build locally (optional)
 
 ```bash

@@ -24,8 +24,7 @@ class FramePlayer(
 
     override fun draw(canvas: Canvas, elapsedMs: Long, paint: Paint?) {
         if (frames.isEmpty()) return
-        var index = ((elapsedMs.coerceAtLeast(0) * fps / 1000L) % frames.size).toInt()
-        if (!loop) index = index.coerceAtMost(frames.size - 1)
+        val index = AnimationTiming.indexAt(elapsedMs, fps, frames.size, loop)
         canvas.drawBitmap(frames[index], 0f, 0f, paint)
     }
 
@@ -50,8 +49,7 @@ class SheetPlayer(
 
     override fun draw(canvas: Canvas, elapsedMs: Long, paint: Paint?) {
         if (sheet.isRecycled) return
-        var index = ((elapsedMs.coerceAtLeast(0) * fps / 1000L) % frameCount).toInt()
-        if (!loop) index = index.coerceAtMost(frameCount - 1)
+        val index = AnimationTiming.indexAt(elapsedMs, fps, frameCount, loop)
         val col = index % columns
         val row = index / columns
         src.set(col * frameWidth, row * frameHeight, (col + 1) * frameWidth, (row + 1) * frameHeight)
