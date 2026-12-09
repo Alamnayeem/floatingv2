@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "bird",
+  "name": "Bird",
+  "description": "A cheerful sky-blue bird who loves to glide along.",
+  "version": 1,
+  "author": "Floating Friends",
+  "preview": "preview.png",
+  "premium": false,
+  "priceLabel": "Free",
+  "movement": {
+    "style": "FLOAT",
+    "speed": 1.15,
+    "size": 145
+  },
+  "animation": {
+    "type": "sprite_sheet",
+    "sheet": "sheet.png",
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 8,
+    "rows": 1,
+    "frames": 8,
+    "fps": 12,
+    "loop": true
+  },
+  "customization": {
+    "tintable": true,
+    "outfits": []
+  }
+}

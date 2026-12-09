@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "bee",
+  "name": "Bee",
+  "description": "A busy little bee with a very big heart.",
+  "version": 1,
+  "author": "Floating Friends",
+  "preview": "preview.png",
+  "premium": false,
+  "priceLabel": "Free",
+  "movement": {
+    "style": "ZIGZAG",
+    "speed": 1.25,
+    "size": 130
+  },
+  "animation": {
+    "type": "sprite_sheet",
+    "sheet": "sheet.png",
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 8,
+    "rows": 1,
+    "frames": 8,
+    "fps": 12,
+    "loop": true
+  },
+  "customization": {
+    "tintable": true,
+    "outfits": []
+  }
+}

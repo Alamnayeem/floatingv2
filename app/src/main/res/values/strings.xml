@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Floating Friends</string>
+    <string name="notification_channel_name">Floating friend</string>
+    <string name="notification_title">Your friend is floating</string>
+    <string name="notification_stop">Stop</string>
+    <string name="overlay_permission_hint">Allow Floating Friends to display over other apps so your friend can float everywhere.</string>
+</resources>

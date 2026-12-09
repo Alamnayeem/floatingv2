@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "butterfly",
+  "name": "Butterfly",
+  "description": "A dreamy fluttering friend with soft pastel wings.",
+  "version": 1,
+  "author": "Floating Friends",
+  "preview": "preview.png",
+  "premium": false,
+  "priceLabel": "Free",
+  "movement": {
+    "style": "FLUTTER",
+    "speed": 1.0,
+    "size": 150
+  },
+  "animation": {
+    "type": "sprite_sheet",
+    "sheet": "sheet.png",
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 8,
+    "rows": 1,
+    "frames": 8,
+    "fps": 12,
+    "loop": true
+  },
+  "customization": {
+    "tintable": true,
+    "outfits": []
+  }
+}

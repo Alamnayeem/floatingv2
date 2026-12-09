@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Floating Friends · Admin</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="dot"></span> Floating Friends <small>admin</small></div>
+  <button id="logout" class="ghost hidden">Sign out</button>
+</header>
+
+<main>
+  <section id="login" class="card narrow">
+    <h1>Admin sign in</h1>
+    <p class="muted">Password is set on the server with the <code>ADMIN_PASSWORD</code> environment variable. It is never stored in the browser.</p>
+    <form id="login-form">
+      <label>Password<input type="password" id="password" autocomplete="current-password" required /></label>
+      <button type="submit">Sign in</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </section>
+
+  <div id="app" class="hidden">
+    <nav class="tabs">
+      <button data-tab="characters" class="active">Characters</button>
+      <button data-tab="orders">Orders</button>
+      <button data-tab="users">Users</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+
+    <section id="tab-characters" class="tab">
+      <div class="stats" id="stats"></div>
+      <div class="grid">
+        <div class="card">
+          <h2>Add or update character</h2>
+          <form id="character-form">
+            <label>Id <span class="muted">(lowercase, permanent)</span><input name="id" required pattern="[a-z0-9][a-z0-9_-]{1,40}" /></label>
+            <label>Name<input name="name" required /></label>
+            <label>Description<textarea name="description" rows="2"></textarea></label>
+            <div class="row">
+              <label>Version<input name="version" type="number" value="1" min="1" /></label>
+              <label>Price (BDT)<input name="price" type="number" value="0" min="0" /></label>
+            </div>
+            <label>Price label<input name="priceLabel" value="Free" /></label>
+            <label class="check"><input type="checkbox" name="premium" /> Premium (unlock only after approval)</label>
+            <label>Pack .zip <input type="file" name="pack" accept=".zip" required /></label>
+            <label>Preview PNG <input type="file" name="preview" accept="image/png" /></label>
+            <button type="submit">Publish character</button>
+            <p class="hint">The ZIP must contain character.json. See docs/PACK_FORMAT.md.</p>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Catalog</h2>
+          <div id="characters" class="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-orders" class="tab hidden">
+      <div class="card">
+        <h2>Purchase orders</h2>
+        <p class="muted">Approving grants the entitlement on the server. The app cannot approve itself.</p>
+        <div id="orders" class="list"></div>
+      </div>
+    </section>
+
+    <section id="tab-users" class="tab hidden">
+      <div class="card"><h2>Users</h2><div id="users" class="list"></div></div>
+    </section>
+
+    <section id="tab-settings" class="tab hidden">
+      <div class="card">
+        <h2>App settings</h2>
+        <form id="settings-form">
+          <label>Announcement<textarea name="announcement" rows="3"></textarea></label>
+          <label>WhatsApp support number <span class="muted">(digits with country code)</span><input name="supportNumber" placeholder="8801XXXXXXXXX" /></label>
+          <label>Payment instructions<textarea name="paymentInstructions" rows="5"></textarea></label>
+          <label>Currency<input name="currency" value="BDT" /></label>
+          <button type="submit">Save settings</button>
+          <p class="hint">Use a merchant/business account for commercial payments. Never hardcode a personal number in the app.</p>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
